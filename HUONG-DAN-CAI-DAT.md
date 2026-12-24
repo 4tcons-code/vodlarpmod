@@ -1,18 +1,19 @@
 # Hướng dẫn cài đặt vodlarpmod
 
-Bản cập nhật do **4TCons** thực hiện và đóng góp.
+Bản cập nhật **v1.1.0** do **4TCons** thực hiện và đóng góp.
 
 ## Cần có
 - Windows 10 hoặc 11 64-bit, CPU có AVX2.
 - Card NVIDIA RTX, driver mới. Profile kèm theo dành cho **RTX 5070 12 GB, màn hình 1440p**.
 - Game của chính bạn. Gói này **không kèm game**.
 
-## Cách 1: Thay thế bản đang dùng
+## Cách 1: Thay thế bản đang dùng (kể cả từ v1.0.0)
 1. Tắt game và launcher.
 2. Sao lưu: chép cả thư mục đang dùng sang chỗ khác, để quay lại khi cần.
 3. Trong thư mục đang dùng, **xóa thư mục `shader-replace`** cũ.
 4. Giải nén `vodlarpmod-win64.zip`, chép toàn bộ nội dung bên trong thư mục `vodlarpmod` đè lên thư mục đang dùng, chọn **Replace** khi được hỏi.
 5. Giữ nguyên các thư mục `dlss`, `streamline`, `D3D12`, `data`, `cache` nếu có. Save và cài đặt không bị thay đổi.
+6. Phải thay **cả** `vodka.exe`, `vodka-launcher.exe` và `shader-replace` của cùng một bản. Nếu launcher báo có shader lạ và hỏi xóa, đừng xóa: hãy chép lại đủ ba thứ này.
 
 ## Cách 2: Cài mới
 1. Giải nén `vodlarpmod-win64.zip` vào một thư mục trống, **không** đặt trong thư mục game.
@@ -21,12 +22,15 @@ Bản cập nhật do **4TCons** thực hiện và đóng góp.
 4. Chờ launcher tự tải các thành phần còn thiếu (cần mạng). Xem tại **System → Runtimes**. Muốn dùng DLSS 5 thì cài thêm mô hình Neural Rendering ở đó.
 
 ## Nhập profile
+Trên Windows tiếng Việt, launcher tự hiện tiếng Việt: **Settings** là **Cài đặt**, **Settings profile** là **Hồ sơ cài đặt**, **Import profile** là **Nhập hồ sơ**, **Prepare shaders** là **Chuẩn bị shader**.
+
 1. Mở `vodka-launcher.exe`, vào **Settings**.
 2. Ở phần **Settings profile**, bấm nút **Import profile**.
-3. Chọn file `RTX5070-12GB-v8-PS5Pro.json` trong thư mục vừa giải nén.
-4. Kiểm tra profile **RTX5070 PS5 Pro v8** đang được chọn.
+3. Chọn file `RTX5070-12GB-v1.1.0-PS5Pro.json` trong thư mục vừa giải nén.
+4. Kiểm tra profile **RTX5070 PS5 Pro v1.1.0** đang được chọn.
 
-Profile này chạy 1440p, DLSS Balanced, Ray Reconstruction, DLSS 5, khóa 30 FPS và Frame Generation 2x (hiển thị khoảng 60 FPS).
+Profile này chạy 1440p, DLSS Quality, Ray Reconstruction, DLSS 5, khóa 30 FPS và Frame Generation 2x (hiển thị khoảng 60 FPS).
+Profile này nét hơn nhưng nặng hơn profile của v1.0.0. Nếu không giữ được 60 FPS, đổi DLSS từ **Quality** sang **Balanced**.
 
 **Máy khác RTX 5070:** vẫn dùng được file chạy, nhưng nên chỉnh lại profile:
 - Đổi độ phân giải theo màn hình của bạn.
@@ -35,7 +39,7 @@ Profile này chạy 1440p, DLSS Balanced, Ray Reconstruction, DLSS 5, khóa 30 F
 - Card AMD: chưa được thử.
 
 ## Lần chạy đầu
-Bấm **Prepare shaders** và chờ xong rồi mới bấm **Play**. Bước này chỉ lâu ở lần đầu, có thể mất nhiều phút tùy máy.
+Bấm **Prepare shaders** và chờ xong rồi mới bấm **Play**. Bước này có thể mất nhiều phút tùy máy. Lên từ v1.0.0 cũng phải làm lại một lần vì cách dịch shader đã đổi.
 
 ## Lưu ý quan trọng
 - **Đừng bấm Update hay Check for updates trong launcher.** Bản cập nhật tự động sẽ ghi đè và làm mất các cải thiện này.
