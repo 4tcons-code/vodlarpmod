@@ -5,47 +5,82 @@ Bản cập nhật cải thiện hình ảnh, bộ nhớ card và độ ổn đ�
 - **Bản mới nhất:** v1.2.0 (25/12/2026)
 - **Tải về:** vào mục [Releases](../../releases/latest), tải `vodlarpmod-win64.zip`
 - **Cách cài:** xem [HUONG-DAN-CAI-DAT.md](HUONG-DAN-CAI-DAT.md)
-- **Hai profile mới nhất** (đã có sẵn trong gói tải): [PS5 Pro](RTX5070-12GB-v1.2.0-PS5Pro.json) và [Series X, nhẹ hơn](RTX5070-12GB-v1.2.0-SeriesX.json)
+- **Hai profile mới** (đã có sẵn trong gói tải): [v9 Series X](RTX5070-12GB-v9-SeriesX.json) nhẹ và đều hơn, [v9 Pro](RTX5070-12GB-v9Pro-PS5Pro.json) nhiều chi tiết hơn
 
 # v1.2.0 có gì mới
 
-## Đã sửa so với v1.1.0
+## Khác gì so với v1.1.0
 
-### Bớt khựng
-1. **Khựng lúc vừa vào thế giới hoặc dịch chuyển.** Việc một luồng làm một mình nay chia cho các luồng đang chờ: 55-80 ms còn khoảng 17-24 ms.
-2. **Khựng khoảng 0,3 giây khi bật lại DLSS 5 trong F10.** Mô hình nay được giữ sẵn 60 giây nếu còn VRAM.
-3. **Tạo texture mới không còn bắt các luồng khác đứng chờ.**
+### Xả nạp VRAM thông minh (mới, cho card 12 GB trở xuống)
+Chơi lâu, VRAM bị giữ trong các khối texture còn trống một phần. v1.1.0 chỉ dọn khi đã khá muộn; trong các phiên chơi đã ghi lại, lúc card gần đầy có trung bình khoảng 300 MB nằm trống mà không dùng được.
 
-### Bộ nhớ card 12 GB
-4. **Texture xa bị giảm nét oan** khi bộ nhớ game đã giữ sẵn vẫn còn trống. Đo ở nhà Jason, đi bộ và mở điện thoại: từ 1-2 lần giảm nét mỗi lượt xuống 0 (4 lượt).
+1. **Đoán trước, không chờ tràn:** nhớ những lần VRAM tăng vọt gần đây và luôn chừa sẵn chỗ bằng chừng đó.
+2. **Dọn theo ba mức:** còn rộng thì để yên, bắt đầu chật thì dọn nhẹ, sát ngưỡng thì dọn tích cực hơn.
+3. **Dọn khối nhẹ nhất trước,** chia nhỏ qua nhiều khung hình, và không dọn lúc game đang nạp dồn.
+
+### Bộ nhớ card
+4. **Texture xa không còn bị giảm nét oan** khi bộ nhớ game đã giữ sẵn vẫn còn trống.
 5. **Ảnh dựng hình chỉ lấy VRAM khi game dùng tới lần đầu:** khối này giảm từ 889 MB còn 753 MB.
 
-Ở chỗ nặng, tổng VRAM gần như không đổi so với v1.1.0: phần lấy lại được dùng để giữ thêm texture.
+### Bớt khựng
+6. **Lúc vừa vào thế giới hoặc dịch chuyển:** việc một luồng làm một mình nay chia cho các luồng đang chờ.
+7. **Bật lại DLSS 5 trong F10 không còn khựng:** mô hình được giữ sẵn 60 giây nếu còn VRAM.
+8. **Tạo texture mới không còn bắt các luồng khác đứng chờ.**
 
 ### Launcher
-6. **Launcher không còn chiếm VRAM.** Trước đây giữ khoảng 120 MB trên card đang vẽ cửa sổ của nó, kể cả lúc chơi; nay là 0.
-7. **Gọn hơn:** bỏ nút kiểm tra cập nhật ở góc dưới trái và ba nút liên kết ở góc trên phải.
+9. Cập nhật lại giao diện.
+
+## Số đo so với v1.1.0
+RTX 5070 12 GB, render cho 1440p, DLSS 5 và Frame Generation 2x. Hai bản dùng **cùng cài đặt** (v9 Pro), cùng một chỗ và cùng giờ trong game.
+
+**Nhà Jason, đi bộ, rút và cất điện thoại** (chỗ tốn VRAM nhất đã thử, 3 phút, mỗi bản 1 lượt)
+
+| | v1.1.0 | v1.2.0 |
+|---|---|---|
+| VRAM trung bình | 10.653 MB | **10.511 MB** |
+| VRAM đỉnh | 10.884 MB | **10.756 MB** |
+| Thời gian vượt mức an toàn (10.441 MB) | 100% | **65%** |
+| Số lần phải giảm nét texture | 7 lần, tổng 35 giây | **0** |
+| Texture giữ sẵn để dùng lại | 59 MB | **292 MB** |
+| Khựng trên 60 ms | 6 lần (65-78 ms) | **0** |
+| Khung hình gốc | 29,5 | 29,2 |
+| Khung chậm nhất (p99) | 43,3 ms | 44,0 ms |
+
+**Từng phần đo riêng**
+
+| | v1.1.0 | v1.2.0 |
+|---|---|---|
+| Khựng khi cảnh nạp dồn 40.000 mục | 55-80 ms | **17-24 ms** |
+| Bật lại DLSS 5 trong F10 | khựng khoảng 0,32 giây | **không khựng** |
+| Khối ảnh dựng hình | 889 MB | **753 MB** |
+
+**Đây không phải bản tăng FPS:** khung hình trung bình gần như không đổi. Cái được là hình giữ nét, ít khựng và ít VRAM hơn ở chỗ nặng. Ở chỗ card còn rộng, xả nạp VRAM gần như không làm gì, đúng như thiết kế: thử 8 ngày trong game x 3 giờ, 0 lỗi.
 
 ## Hai profile mới (RTX 5070 12 GB, 1440p)
-Cả hai: DLSS Quality, Ray Reconstruction, DLSS 5, khóa 30 FPS và Frame Generation 2x, tính toán song song của game được bật.
+Cả hai: DLSS Quality, Ray Reconstruction, DLSS 5, khóa 30 FPS và Frame Generation 2x (hiển thị khoảng 60 FPS), phản chiếu ultra, texture đầy đủ.
 
-- `RTX5070-12GB-v1.2.0-PS5Pro.json`: mức PS5 Pro, tầm nhìn xa 125%.
-- `RTX5070-12GB-v1.2.0-SeriesX.json`: nhẹ hơn. Mức Series X, giữ phản chiếu ultra và texture đầy đủ, tầm nhìn xa 100%.
-
-| Khung hình gốc, trước Frame Generation | PS5 Pro | Series X |
+| | v9 Series X | v9 Pro |
 |---|---|---|
-| Ngã tư đông xe, VRAM | 9,8 GB | 9,2 GB |
-| Ngã tư đông xe, khung hình | 28,8-29,6 | 29,7-29,9 |
-| Nhà Jason, đỉnh VRAM (1 lượt mỗi bên) | 10,73 GB | 10,55 GB |
-| Nhà Jason, khung hình (1 lượt mỗi bên) | 28,2 | 28,9 |
+| File | `RTX5070-12GB-v9-SeriesX.json` | `RTX5070-12GB-v9Pro-PS5Pro.json` |
+| Hợp với ai | Khung hình đều, chừa nhiều VRAM | Nhiều chi tiết nhất |
+| Mức nền | Series X | PS5 Pro |
+| Tầm nhìn xa | 100% | 125% |
+| Ngã tư đông xe: VRAM | **9,2 GB** | 9,8 GB |
+| Ngã tư đông xe: khung hình gốc | **29,7-29,9** | 28,8-29,6 |
+| Nhà Jason: đỉnh VRAM | **10,55 GB** | 10,73 GB |
+| Nhà Jason: khung hình gốc | **28,9** | 28,2 |
+
+(Bảng này đo trước khi có phần xả nạp VRAM, nhà Jason mỗi bên 1 lượt.) Chưa biết chọn gì thì dùng **v9 Series X** trước.
 
 Nhập xong đừng bấm nút Series X hay PS5 Pro trong launcher: nút đó ghi đè cài đặt trong profile.
 
 ## Còn tồn tại
 - Ở chỗ nặng nhất, cả hai profile vẫn có lúc dưới 30 khung hình gốc.
 - Còn khựng lẻ tẻ khi driver tạo shader lần đầu.
+- Driver tự giữ thêm VRAM theo thời gian (khoảng 270 MB sau 46 phút trong một phiên). Bản này không lấy lại được phần đó, chỉ tính đến nó.
 - Khe cửa và viền cửa sổ sáng đèn còn lay động nhẹ.
-- Phiên chơi thật với bản này còn ngắn: 9 phút với profile PS5 Pro (trung bình 28,8 khung hình gốc) và 5 phút với profile Series X (29,9; đỉnh VRAM 9,7 GB). Chưa thử: bão, bay, lái nhanh đường dài, máy khác RTX 5070.
+- Trong lúc thử có hai lần cả game đứng 2-3 giây, một lần khi bật và một lần khi tắt xả nạp VRAM. Chưa rõ nguyên nhân.
+- Chưa thử với bản này: mưa, bão, bay, lái nhanh đường dài, phiên dài trên 30 phút, máy khác RTX 5070.
 
 # Đã sửa ở v1.1.0
 

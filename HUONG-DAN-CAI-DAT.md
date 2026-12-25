@@ -26,12 +26,22 @@ Trên Windows tiếng Việt, launcher tự hiện tiếng Việt: **Settings** 
 
 1. Mở `vodka-launcher.exe`, vào **Settings**.
 2. Ở phần **Settings profile**, bấm nút **Import profile**.
-3. Chọn một trong hai file trong thư mục vừa giải nén:
-   - `RTX5070-12GB-v1.2.0-SeriesX.json`: nhẹ hơn, khung hình đều hơn, tầm nhìn xa 100%.
-   - `RTX5070-12GB-v1.2.0-PS5Pro.json`: chi tiết hơn, tầm nhìn xa 125%, tốn VRAM hơn.
-4. Kiểm tra profile **RTX5070 Series X v1.2.0** hoặc **RTX5070 PS5 Pro v1.2.0** đang được chọn.
+3. Chọn một trong hai file trong thư mục vừa giải nén (có thể nhập cả hai rồi đổi qua lại):
 
-Cả hai profile chạy 1440p, DLSS Quality, Ray Reconstruction, DLSS 5, khóa 30 FPS và Frame Generation 2x (hiển thị khoảng 60 FPS).
+| | v9 Series X | v9 Pro |
+|---|---|---|
+| File | `RTX5070-12GB-v9-SeriesX.json` | `RTX5070-12GB-v9Pro-PS5Pro.json` |
+| Tên trong launcher | **RTX5070 Series X v9** | **RTX5070 PS5 Pro v9 Pro** |
+| Hợp với ai | Muốn khung hình đều, chừa nhiều VRAM | Muốn nhiều chi tiết nhất |
+| Mức nền | Series X, phản chiếu ultra | PS5 Pro, phản chiếu ultra |
+| Tầm nhìn xa | 100% | 125% |
+| VRAM ở ngã tư đông xe | khoảng 9,2 GB | khoảng 9,8 GB |
+
+4. Kiểm tra đúng tên profile đang được chọn, rồi mới bấm **Play**.
+
+**Chưa biết chọn gì thì dùng v9 Series X trước.** Thấy còn dư sức thì đổi sang v9 Pro.
+
+Cả hai đều chạy 1440p, DLSS Quality, Ray Reconstruction, DLSS 5, khóa 30 FPS và Frame Generation 2x (hiển thị khoảng 60 FPS), texture đầy đủ.
 Nhập xong đừng bấm nút **Series X** hay **PS5 Pro** trong launcher: nút đó ghi đè cài đặt trong profile.
 Nếu vẫn không giữ được 60 FPS, đổi DLSS từ **Quality** sang **Balanced**.
 
@@ -56,6 +66,13 @@ Get-FileHash -Algorithm SHA256 .\vodlarpmod-win64.zip
 - Hình quá gắt hoặc lá cây lăn tăn khi lái nhanh: hạ mức **detail** của Neural Rendering xuống 75% hoặc 50%.
 - Muốn tăng FPS: hạ khoảng cách vật thể (draw distance) từ 125% xuống 100% (profile Series X đã để sẵn 100%).
 - Phím **F9** bật bảng hiển thị FPS.
+
+## Gặp trục trặc
+- **Không thấy mục DLSS 5 / Neural Rendering hoặc bật không lên:** vào **System → Runtimes**, cài mô hình Neural Rendering rồi mở lại game.
+- **Launcher báo có shader lạ:** đừng bấm xóa. Chép lại đủ `vodka.exe`, `vodka-launcher.exe` và `shader-replace` của gói này.
+- **Khựng nhiều ở lần chơi đầu:** card đang tạo shader. Chạy lại **Prepare shaders** cho xong, các lần sau sẽ hết dần.
+- **Hình mờ hoặc texture xa bị giảm nét:** card đang thiếu VRAM. Tắt bớt trình duyệt, phần mềm quay hình, rồi dùng profile v9 Series X.
+- **Nội dung mua thêm (Ultimate Edition, Vice City Pack):** hai profile để tắt sẵn. Nếu bạn sở hữu thì tự bật lại trong launcher.
 
 ## Quay lại bản cũ
 Tắt launcher rồi chạy lại bản sao lưu ở Cách 1. Nếu trong thư mục hiện tại có thư mục `data`, hãy chép nó sang bản sao lưu trước: save mới nhất nằm trong đó. Đừng xóa thư mục hiện tại khi chưa kiểm tra save.
