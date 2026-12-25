@@ -1,13 +1,13 @@
 # Hướng dẫn cài đặt vodlarpmod
 
-Bản cập nhật **v1.1.0** do **4TCons** thực hiện và đóng góp.
+Bản cập nhật **v1.2.0** do **4TCons** thực hiện và đóng góp.
 
 ## Cần có
 - Windows 10 hoặc 11 64-bit, CPU có AVX2.
 - Card NVIDIA RTX, driver mới. Profile kèm theo dành cho **RTX 5070 12 GB, màn hình 1440p**.
 - Game của chính bạn. Gói này **không kèm game**.
 
-## Cách 1: Thay thế bản đang dùng (kể cả từ v1.0.0)
+## Cách 1: Thay thế bản đang dùng (kể cả từ v1.0.0, v1.1.0)
 1. Tắt game và launcher.
 2. Sao lưu: chép cả thư mục đang dùng sang chỗ khác, để quay lại khi cần.
 3. Trong thư mục đang dùng, **xóa thư mục `shader-replace`** cũ.
@@ -26,11 +26,14 @@ Trên Windows tiếng Việt, launcher tự hiện tiếng Việt: **Settings** 
 
 1. Mở `vodka-launcher.exe`, vào **Settings**.
 2. Ở phần **Settings profile**, bấm nút **Import profile**.
-3. Chọn file `RTX5070-12GB-v1.1.0-PS5Pro.json` trong thư mục vừa giải nén.
-4. Kiểm tra profile **RTX5070 PS5 Pro v1.1.0** đang được chọn.
+3. Chọn một trong hai file trong thư mục vừa giải nén:
+   - `RTX5070-12GB-v1.2.0-SeriesX.json`: nhẹ hơn, khung hình đều hơn, tầm nhìn xa 100%.
+   - `RTX5070-12GB-v1.2.0-PS5Pro.json`: chi tiết hơn, tầm nhìn xa 125%, tốn VRAM hơn.
+4. Kiểm tra profile **RTX5070 Series X v1.2.0** hoặc **RTX5070 PS5 Pro v1.2.0** đang được chọn.
 
-Profile này chạy 1440p, DLSS Quality, Ray Reconstruction, DLSS 5, khóa 30 FPS và Frame Generation 2x (hiển thị khoảng 60 FPS).
-Profile này nét hơn nhưng nặng hơn profile của v1.0.0. Nếu không giữ được 60 FPS, đổi DLSS từ **Quality** sang **Balanced**.
+Cả hai profile chạy 1440p, DLSS Quality, Ray Reconstruction, DLSS 5, khóa 30 FPS và Frame Generation 2x (hiển thị khoảng 60 FPS).
+Nhập xong đừng bấm nút **Series X** hay **PS5 Pro** trong launcher: nút đó ghi đè cài đặt trong profile.
+Nếu vẫn không giữ được 60 FPS, đổi DLSS từ **Quality** sang **Balanced**.
 
 **Máy khác RTX 5070:** vẫn dùng được file chạy, nhưng nên chỉnh lại profile:
 - Đổi độ phân giải theo màn hình của bạn.
@@ -39,10 +42,10 @@ Profile này nét hơn nhưng nặng hơn profile của v1.0.0. Nếu không gi�
 - Card AMD: chưa được thử.
 
 ## Lần chạy đầu
-Bấm **Prepare shaders** và chờ xong rồi mới bấm **Play**. Bước này có thể mất nhiều phút tùy máy. Lên từ v1.0.0 cũng phải làm lại một lần vì cách dịch shader đã đổi.
+Bấm **Prepare shaders** và chờ xong rồi mới bấm **Play**. Bước này có thể mất nhiều phút tùy máy. Lên từ v1.0.0 cũng phải làm lại một lần. Lên từ v1.1.0 thì shader không đổi, nhưng lần mở đầu vẫn có thể lâu hơn bình thường.
 
 ## Lưu ý quan trọng
-- **Đừng bấm Update hay Check for updates trong launcher.** Bản cập nhật tự động sẽ ghi đè và làm mất các cải thiện này.
+- **Đừng bấm Update nếu launcher hiện thông báo có bản mới, và đừng cập nhật trong Settings → Launcher.** Bản cập nhật tự động sẽ ghi đè và làm mất các cải thiện này.
 - Windows có thể cảnh báo vì file chưa có chữ ký số. Hãy so mã SHA-256 với file `SHA256SUMS.txt` trong Releases:
 
 ```powershell
@@ -51,7 +54,7 @@ Get-FileHash -Algorithm SHA256 .\vodlarpmod-win64.zip
 
 ## Chỉnh nhanh trong game (phím F10)
 - Hình quá gắt hoặc lá cây lăn tăn khi lái nhanh: hạ mức **detail** của Neural Rendering xuống 75% hoặc 50%.
-- Muốn tăng FPS: hạ khoảng cách vật thể (draw distance) từ 125% xuống 100%.
+- Muốn tăng FPS: hạ khoảng cách vật thể (draw distance) từ 125% xuống 100% (profile Series X đã để sẵn 100%).
 - Phím **F9** bật bảng hiển thị FPS.
 
 ## Quay lại bản cũ
