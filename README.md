@@ -94,6 +94,30 @@ Nhập xong đừng bấm nút Series X hay PS5 Pro trong launcher: nút đó gh
 - Thỉnh thoảng cả game đứng khoảng 2-3 giây (gặp 3 lần trong các lượt thử). Lỗi này đã có từ các bản trước, chưa rõ nguyên nhân.
 - Chưa thử với bản này: mưa, bão, bay, lái nhanh đường dài, phiên dài trên 30 phút, máy khác RTX 5070.
 
+## Ghi chú
+
+**Đọc số đo**
+- "Khung hình gốc" là số khung game thật sự vẽ. Frame Generation 2x nhân đôi con số này, nên gốc 30 thì màn hình hiện khoảng 60 FPS.
+- Hai bản được đo cùng profile v9 Pro, cùng save và cùng giờ trong game, nhân vật đi bộ, mỗi lượt lấy khoảng 3 phút.
+- VRAM là tổng của cả card, gồm cả phần Windows và chương trình khác đang dùng. Các lượt chênh nhau khoảng 100-200 MB và 1-3 khung hình là bình thường.
+
+**Cắm màn hình**
+- Trong các lượt đo ở nhà Jason, màn 4K cắm vào RTX 5070 tốn thêm khoảng 240-290 MB VRAM so với màn 1080p cắm vào cổng trên mainboard, vì card phải vẽ cả màn hình Windows. FPS gần như không đổi.
+- Máy 12 GB hay bị giảm nét texture: dùng v9 Series X và đóng bớt trình duyệt trước khi chơi.
+- Nếu vừa đổi hoặc tắt mở màn hình mà cả máy chậm hẳn (game còn khoảng 10 khung), hãy nhích chuột để đánh thức màn hình. Trên máy thử, làm vậy là hết.
+
+**Khi cập nhật**
+- Lên từ v1.1.0: shader không đổi, save giữ nguyên, nhớ nhập profile mới.
+- Xả nạp VRAM tự chạy trên card 12 GB trở xuống, không có gì phải bật.
+
+**Các bản đã phát hành**
+
+| Bản | Ngày | Nội dung chính |
+|---|---|---|
+| v1.2.0 | 25/12/2026 | Xả nạp VRAM thông minh, bớt khựng, hai profile v9, cập nhật giao diện launcher |
+| v1.1.0 | 25/12/2026 | Sửa ánh sáng lem, rìa chớp, sương hạt, nước xa, tràn VRAM |
+| v1.0.0 | 23/12/2026 | Phản chiếu nét hơn, giảm VRAM, DLSS 5 ổn định, cây cối |
+
 # Đã sửa ở v1.1.0
 
 ### Hình ảnh
