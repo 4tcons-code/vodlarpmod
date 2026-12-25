@@ -33,7 +33,7 @@ Chơi lâu, VRAM bị giữ trong các khối texture còn trống một phần.
 ## Số đo so với v1.1.0
 RTX 5070 12 GB, render cho 1440p, DLSS 5 và Frame Generation 2x. Hai bản dùng **cùng cài đặt** (v9 Pro), cùng một chỗ và cùng giờ trong game.
 
-**Nhà Jason, đi bộ, rút và cất điện thoại** (chỗ tốn VRAM nhất đã thử, 3 phút, mỗi bản 1 lượt)
+**Màn hình 1080p, nhà Jason, đi bộ, rút và cất điện thoại** (chỗ tốn VRAM nhất đã thử, 3 phút, mỗi bản 1 lượt)
 
 | | v1.1.0 | v1.2.0 |
 |---|---|---|
@@ -45,6 +45,16 @@ RTX 5070 12 GB, render cho 1440p, DLSS 5 và Frame Generation 2x. Hai bản dùn
 | Khựng trên 60 ms | 6 lần (65-78 ms) | **0** |
 | Khung hình gốc | 29,5 | 29,2 |
 | Khung chậm nhất (p99) | 43,3 ms | 44,0 ms |
+
+**Màn hình 4K cắm thẳng vào card** (cách cắm phổ biến nhất). Cùng cài đặt trên, nhưng card phải vẽ thêm cả màn hình Windows 4K nên tốn thêm VRAM.
+
+| | v1.1.0 | v1.2.0 |
+|---|---|---|
+| Nhà Jason (1 lượt mỗi bản): VRAM trung bình / đỉnh | 10.943 / 11.212 MB | **10.748 / 11.093 MB** |
+| Nhà Jason: thời gian texture bị giảm nét | 179 trong 185 giây | **4 giây** |
+| Nhà Jason: khung hình gốc | 29,1 | 29,3 |
+| Phố đông (3 lượt mỗi bản): VRAM trung bình / đỉnh | 10.242 / 10.578 MB | **10.024 / 10.261 MB** |
+| Phố đông: khung hình gốc, trung bình (từng lượt) | 28,7 (27,8 / 30,0 / 28,4) | 28,9 (27,0 / 29,6 / 30,1) |
 
 **Từng phần đo riêng**
 
@@ -79,7 +89,7 @@ Nhập xong đừng bấm nút Series X hay PS5 Pro trong launcher: nút đó gh
 - Còn khựng lẻ tẻ khi driver tạo shader lần đầu.
 - Driver tự giữ thêm VRAM theo thời gian (khoảng 270 MB sau 46 phút trong một phiên). Bản này không lấy lại được phần đó, chỉ tính đến nó.
 - Khe cửa và viền cửa sổ sáng đèn còn lay động nhẹ.
-- Trong lúc thử có hai lần cả game đứng 2-3 giây, một lần khi bật và một lần khi tắt xả nạp VRAM. Chưa rõ nguyên nhân.
+- Thỉnh thoảng cả game đứng khoảng 2-3 giây (gặp 3 lần trong các lượt thử). Lỗi này đã có từ các bản trước, chưa rõ nguyên nhân.
 - Chưa thử với bản này: mưa, bão, bay, lái nhanh đường dài, phiên dài trên 30 phút, máy khác RTX 5070.
 
 # Đã sửa ở v1.1.0
