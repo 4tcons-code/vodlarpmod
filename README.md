@@ -52,8 +52,10 @@ RTX 5070 12 GB, render cho 1440p, DLSS 5 và Frame Generation 2x. Hai bản dùn
 |---|---|---|
 | Nhà Jason (1 lượt mỗi bản): VRAM trung bình / đỉnh | 10.943 / 11.212 MB | **10.748 / 11.093 MB** |
 | Nhà Jason: thời gian texture bị giảm nét | 179 trong 185 giây | **4 giây** |
+| Nhà Jason: khựng trên 60 ms | 4 lần (ba lần 71-94 ms, một lần 0,5 giây) | 4 lần (ba lần 77-97 ms, một lần 3,1 giây) |
 | Nhà Jason: khung hình gốc | 29,1 | 29,3 |
 | Phố đông (3 lượt mỗi bản): VRAM trung bình / đỉnh | 10.242 / 10.578 MB | **10.024 / 10.261 MB** |
+| Phố đông: khựng trên 60 ms, cả 3 lượt | 2 lần (67 ms và 0,9 giây) | **0** |
 | Phố đông: khung hình gốc, trung bình (từng lượt) | 28,7 (27,8 / 30,0 / 28,4) | 28,9 (27,0 / 29,6 / 30,1) |
 
 **Từng phần đo riêng**
@@ -64,7 +66,7 @@ RTX 5070 12 GB, render cho 1440p, DLSS 5 và Frame Generation 2x. Hai bản dùn
 | Bật lại DLSS 5 trong F10 | khựng khoảng 0,32 giây | **không khựng** |
 | Khối ảnh dựng hình | 889 MB | **753 MB** |
 
-**Đây không phải bản tăng FPS:** khung hình trung bình gần như không đổi. Cái được là hình giữ nét, ít khựng và ít VRAM hơn ở chỗ nặng. Ở chỗ card còn rộng, xả nạp VRAM gần như không làm gì, đúng như thiết kế: thử 8 ngày trong game x 3 giờ, 0 lỗi.
+**Đây không phải bản tăng FPS:** khung hình trung bình gần như không đổi. Cái được là hình giữ nét và ít VRAM hơn ở chỗ nặng. Khựng cũng bớt ở phần lớn cảnh đã đo, trừ nhà Jason trên màn 4K thì hai bản ngang nhau. Ở chỗ card còn rộng, xả nạp VRAM gần như không làm gì, đúng như thiết kế: thử 8 ngày trong game x 3 giờ, 0 lỗi.
 
 ## Hai profile mới (RTX 5070 12 GB, 1440p)
 Cả hai: DLSS Quality, Ray Reconstruction, DLSS 5, khóa 30 FPS và Frame Generation 2x (hiển thị khoảng 60 FPS), phản chiếu ultra, texture đầy đủ.
