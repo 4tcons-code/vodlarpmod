@@ -2,14 +2,76 @@
 
 Bản cập nhật cải thiện hình ảnh, bộ nhớ card và độ ổn định. **Thực hiện và đóng góp: 4TCons.**
 
-- **Bản mới nhất:** v1.2.0 (25/12/2026)
+- **Bản mới nhất:** v1.2.1 (26/12/2026)
 - **Tải về:** vào mục [Releases](../../releases/latest), tải `vodlarpmod-win64.zip`
 - **Cách cài:** xem [HUONG-DAN-CAI-DAT.md](HUONG-DAN-CAI-DAT.md)
-- **Hai profile mới** (đã có sẵn trong gói tải): [v9 Series X](RTX5070-12GB-v9-SeriesX.json) nhẹ và đều hơn, [v9 Pro](RTX5070-12GB-v9Pro-PS5Pro.json) nhiều chi tiết hơn
+- **Hai profile** (không đổi từ v1.2.0, đã có sẵn trong gói tải): [v9 Series X](RTX5070-12GB-v9-SeriesX.json) nhẹ và đều hơn, [v9 Pro](RTX5070-12GB-v9Pro-PS5Pro.json) nhiều chi tiết hơn
 
-# v1.2.0 có gì mới
+# v1.2.1 có gì mới
 
-## Khác gì so với v1.1.0
+## Thay đổi so với v1.2.0
+Bản này tập trung vào cảnh vật khi di chuyển, thao tác nhanh hơn, DLSS 5 tự nhiên hơn, và trả phản chiếu mặt nước về cách làm của v1.0.0.
+
+### Cây, cỏ và cảnh khi lái xe
+1. **Cây giữ một dáng từ xa tới gần.** Trước đây lúc đổi từ hình xa sang cây thật, cả hai cùng mờ nên tán cây thưa đi rồi dày lại. Nay hình xa giữ đặc cho tới khi cây thật hiện gần đủ, và lá ở xa giữ đủ độ dày.
+2. **Bớt cảnh "bật" ra trước mặt xe.** Game chỉ dành 5 mét để đổi hình; nay cây đổi từ từ trên tối đa khoảng 45 mét và đổi ở xa hơn.
+3. **Cỏ, hoa ven đường mọc sẵn từ xa hơn** và thưa dần, không còn vòng rìa chạy trước xe. Hàng rào cây giữ một dáng từ xa hơn.
+4. **Bóng nắng rõ từ xa hơn:** ba mốc đổi độ nét khi lái dời từ khoảng 7 / 18 / 52 mét ra 10 / 33 / 80 mét.
+
+### Phím, chuột và bản đồ
+5. **Thao tác lên màn hình nhanh hơn khi khóa FPS:** game đọc phím, chuột, tay cầm muộn nhất có thể trong mỗi khung hình.
+6. **Bản đồ chạy 60 khung** khi mở (dù đang khóa 30), chuột trên bản đồ theo tay hơn. Đóng bản đồ thì về lại mức cũ.
+
+### Card đồ họa
+7. **755 shader vẽ nặng nhất được dịch lại gọn hơn**, card đọc dữ liệu nhanh hơn, hình không đổi.
+8. **Cỏ xa tự lùi lại một chút khi card đầy** rồi trở lại khi card rảnh.
+9. **Chuyển sang cửa sổ khác rồi quay lại (Alt-Tab), texture không còn bị hạ nét.** Mới kiểm bằng bài thử tự động, chưa kiểm trong game.
+
+### DLSS 5 và màu sắc (kiểu `natural`)
+10. **Hình có khối hơn:** xe, người, nếp áo, tường tách khỏi nền. Bản trước bật DLSS 5 thì tương phản của vật thể lại giảm khoảng 1/10.
+11. **Màu dịu và tự nhiên hơn, chỉnh theo ảnh chụp thật:** đường, cát, cỏ dưới nắng bớt cháy sáng; vùng tối bớt đen; trời nhạt hơn. Da người dưới nắng vẫn sáng.
+
+### Phản chiếu mặt nước
+12. **Trở lại cách làm của v1.0.0.** Gợn sóng ở xa (có từ v1.1.0) vẫn giữ.
+
+### Launcher
+13. Số phiên bản ở góc dưới trái là **vodlarp 1.2.1**.
+14. Khi game chạy, launcher nhường CPU cho game; thoát game thì trở lại bình thường.
+
+## Số đo của v1.2.1
+RTX 5070 12 GB, 1440p, DLSS 5 và Frame Generation 2x. Đây là số đo **từng phần** (bật và tắt phần đó, hoặc so với bản ngay trước khi thêm nó), không phải so nguyên cả bản v1.2.0 với v1.2.1.
+
+| | Trước | Sau |
+|---|---|---|
+| Từ lúc đọc thao tác tới lúc đưa khung hình đi, phố đông, 3 lượt | 58-103 ms | **36-45 ms** |
+| Như trên, menu tạm dừng | 98 ms | **17 ms** |
+| Như trên, bản đồ | 98 ms | **13-18 ms** |
+| Độ dày tán cây lúc đổi hình | 64 → 58 → 60% | **64 → 66 → 62%** |
+| Cỏ ven đường ở cách 130 m | đất trơ | **đã có cỏ** |
+| Hoa ở góc đường thấy từ | 25 m | **60 m** |
+| Mục 7 và 8, cảnh nhiều cây ép card quá tải: card làm mỗi khung | 32,4 ms | **30,8 ms** |
+| Như trên: khung hình gốc | 29,2 | **29,7-30,0** |
+| Phần xử lý thêm của DLSS 5 (chưa tính mô hình 4,9 ms của NVIDIA) | 0,45 ms | 0,49 ms |
+
+**Cái giá:** cây cỏ vẽ xa hơn (mục 2 và 3) làm card nặng thêm khoảng 6% khi đứng yên; mục 7 và 8 bù lại một phần. **Đây không phải bản tăng FPS.**
+
+## Khi lên từ v1.2.0
+- **Lần mở đầu lâu hơn:** một phần shader phải dịch lại, màn hình có thể đen 2-4 phút. Đừng tắt game; các lần sau trở lại bình thường. Nên bấm **Prepare shaders** trước.
+- Hai profile v9 **không đổi**. Đã nhập ở v1.2.0 thì không cần nhập lại.
+- Save và cài đặt giữ nguyên.
+
+## Còn tồn tại
+- **Lái xe ở cảnh nặng có thể chậm hơn.** Trong phiên lái ngắn đầu tiên của bản này, khung hình gốc còn khoảng 26-28, thấp hơn khoảng 2 khung so với bản thử liền trước (khác đường đi, ít mẫu, nên chưa kết luận). Đang kiểm tra.
+- Thỉnh thoảng cả game đứng khoảng 2-7 giây, hay gặp nhất đúng lúc vừa vào thế giới. Có từ các bản trước, chưa rõ nguyên nhân.
+- Bóng của cây ở xa trên mặt đường vẫn có chỗ hiện dần khi tới gần.
+- Trời có thể hơi tối, đường ở vài chỗ hơi ngả lạnh so với ảnh thật.
+- Còn khựng lẻ tẻ khi driver tạo shader lần đầu.
+- Khe cửa và viền cửa sổ sáng đèn còn lay động nhẹ.
+- Chưa thử với bản này: mưa to, bão, bay, HDR, trong nhà, phiên dài, máy khác RTX 5070.
+
+# Đã có từ v1.2.0
+
+## v1.2.0 khác gì so với v1.1.0
 
 ### Xả nạp VRAM thông minh (mới, cho card 12 GB trở xuống)
 Chơi lâu, VRAM bị giữ trong các khối texture còn trống một phần. v1.1.0 chỉ dọn khi đã khá muộn; trong các phiên chơi đã ghi lại, lúc card gần đầy có trung bình khoảng 300 MB nằm trống mà không dùng được.
@@ -30,7 +92,7 @@ Chơi lâu, VRAM bị giữ trong các khối texture còn trống một phần.
 ### Launcher
 9. Cập nhật lại giao diện.
 
-## Số đo so với v1.1.0
+## Số đo của v1.2.0 so với v1.1.0
 RTX 5070 12 GB, render cho 1440p, DLSS 5 và Frame Generation 2x. Hai bản dùng **cùng cài đặt** (v9 Pro), cùng một chỗ và cùng giờ trong game.
 
 **Màn hình 1080p, nhà Jason, đi bộ, rút và cất điện thoại** (chỗ tốn VRAM nhất đã thử, 3 phút, mỗi bản 1 lượt)
@@ -68,7 +130,7 @@ RTX 5070 12 GB, render cho 1440p, DLSS 5 và Frame Generation 2x. Hai bản dùn
 
 **Đây không phải bản tăng FPS:** khung hình trung bình gần như không đổi. Cái được là hình giữ nét và ít VRAM hơn ở chỗ nặng. Khựng cũng bớt ở phần lớn cảnh đã đo, trừ nhà Jason trên màn 4K thì hai bản ngang nhau. Ở chỗ card còn rộng, xả nạp VRAM gần như không làm gì, đúng như thiết kế: thử 8 ngày trong game x 3 giờ, 0 lỗi.
 
-## Hai profile mới (RTX 5070 12 GB, 1440p)
+## Hai profile v9 (RTX 5070 12 GB, 1440p)
 Cả hai: DLSS Quality, Ray Reconstruction, DLSS 5, khóa 30 FPS và Frame Generation 2x (hiển thị khoảng 60 FPS), phản chiếu ultra, texture đầy đủ.
 
 | | v9 Series X | v9 Pro |
@@ -86,17 +148,9 @@ Cả hai: DLSS Quality, Ray Reconstruction, DLSS 5, khóa 30 FPS và Frame Gener
 
 Nhập xong đừng bấm nút Series X hay PS5 Pro trong launcher: nút đó ghi đè cài đặt trong profile.
 
-## Còn tồn tại
-- Ở chỗ nặng nhất, cả hai profile vẫn có lúc dưới 30 khung hình gốc.
-- Còn khựng lẻ tẻ khi driver tạo shader lần đầu.
-- Driver tự giữ thêm VRAM theo thời gian (khoảng 270 MB sau 46 phút trong một phiên). Bản này không lấy lại được phần đó, chỉ tính đến nó.
-- Khe cửa và viền cửa sổ sáng đèn còn lay động nhẹ.
-- Thỉnh thoảng cả game đứng khoảng 2-3 giây (gặp 3 lần trong các lượt thử). Lỗi này đã có từ các bản trước, chưa rõ nguyên nhân.
-- Chưa thử với bản này: mưa, bão, bay, lái nhanh đường dài, phiên dài trên 30 phút, máy khác RTX 5070.
-
 ## Ghi chú
 
-**Đọc số đo**
+**Đọc số đo của v1.2.0**
 - "Khung hình gốc" là số khung game thật sự vẽ. Frame Generation 2x nhân đôi con số này, nên gốc 30 thì màn hình hiện khoảng 60 FPS.
 - Hai bản được đo cùng profile v9 Pro, cùng save và cùng giờ trong game, nhân vật đi bộ, mỗi lượt lấy khoảng 3 phút.
 - VRAM là tổng của cả card, gồm cả phần Windows và chương trình khác đang dùng. Các lượt chênh nhau khoảng 100-200 MB và 1-3 khung hình là bình thường.
@@ -107,13 +161,14 @@ Nhập xong đừng bấm nút Series X hay PS5 Pro trong launcher: nút đó gh
 - Nếu vừa đổi hoặc tắt mở màn hình mà cả máy chậm hẳn (game còn khoảng 10 khung), hãy nhích chuột để đánh thức màn hình. Trên máy thử, làm vậy là hết.
 
 **Khi cập nhật**
-- Lên từ v1.1.0: shader không đổi, save giữ nguyên, nhớ nhập profile mới.
+- Lên từ v1.1.0 trở về trước: save giữ nguyên, nhớ nhập profile mới và chạy lại **Prepare shaders**.
 - Xả nạp VRAM tự chạy trên card 12 GB trở xuống, không có gì phải bật.
 
 **Các bản đã phát hành**
 
 | Bản | Ngày | Nội dung chính |
 |---|---|---|
+| v1.2.1 | 26/12/2026 | Cây cỏ và bóng liền mạch hơn khi lái, thao tác nhanh hơn, DLSS 5 có khối và màu dịu hơn, phản chiếu nước như v1.0.0 |
 | v1.2.0 | 25/12/2026 | Xả nạp VRAM thông minh, bớt khựng, hai profile v9, cập nhật giao diện launcher |
 | v1.1.0 | 25/12/2026 | Sửa ánh sáng lem, rìa chớp, sương hạt, nước xa, tràn VRAM |
 | v1.0.0 | 23/12/2026 | Phản chiếu nét hơn, giảm VRAM, DLSS 5 ổn định, cây cối |
@@ -171,5 +226,5 @@ Nhập xong đừng bấm nút Series X hay PS5 Pro trong launcher: nút đó gh
 Các số đo lấy trên một máy RTX 5070 12 GB, 1440p. Máy khác có thể cho kết quả khác.
 
 ## Giấy phép
-Đây là bản đã chỉnh sửa (25/12/2026) của phần mềm mã mở theo giấy phép [GPL-3.0-or-later](LICENSE), không kèm bảo hành.
+Đây là bản đã chỉnh sửa (26/12/2026) của phần mềm mã mở theo giấy phép [GPL-3.0-or-later](LICENSE), không kèm bảo hành.
 Mã nguồn đầy đủ của đúng bản này là file `vodlarpmod-source.zip` trong cùng bản phát hành, có ghi tên các tác giả gốc và nguồn của những phần được chuyển sang. Người chơi không cần tải file đó.

@@ -1,13 +1,13 @@
 # Hướng dẫn cài đặt vodlarpmod
 
-Bản cập nhật **v1.2.0** do **4TCons** thực hiện và đóng góp.
+Bản cập nhật **v1.2.1** do **4TCons** thực hiện và đóng góp.
 
 ## Cần có
 - Windows 10 hoặc 11 64-bit, CPU có AVX2.
 - Card NVIDIA RTX, driver mới. Profile kèm theo dành cho **RTX 5070 12 GB, màn hình 1440p**.
 - Game của chính bạn. Gói này **không kèm game**.
 
-## Cách 1: Thay thế bản đang dùng (kể cả từ v1.0.0, v1.1.0)
+## Cách 1: Thay thế bản đang dùng (kể cả từ v1.0.0, v1.1.0, v1.2.0)
 1. Tắt game và launcher.
 2. Sao lưu: chép cả thư mục đang dùng sang chỗ khác, để quay lại khi cần.
 3. Trong thư mục đang dùng, **xóa thư mục `shader-replace`** cũ.
@@ -52,7 +52,11 @@ Nếu vẫn không giữ được 60 FPS, đổi DLSS từ **Quality** sang **Ba
 - Card AMD: chưa được thử.
 
 ## Lần chạy đầu
-Bấm **Prepare shaders** và chờ xong rồi mới bấm **Play**. Bước này có thể mất nhiều phút tùy máy. Lên từ v1.0.0 cũng phải làm lại một lần. Lên từ v1.1.0 thì shader không đổi, nhưng lần mở đầu vẫn có thể lâu hơn bình thường.
+Bấm **Prepare shaders** và chờ xong rồi mới bấm **Play**. Bước này có thể mất nhiều phút tùy máy. Lên từ bất kỳ bản cũ nào cũng phải làm lại một lần, vì một phần shader đã đổi.
+
+Lần mở game đầu tiên màn hình có thể **đen 2-4 phút**. Đó là bình thường, đừng tắt game; các lần sau sẽ nhanh.
+
+Hai profile v9 không đổi từ v1.2.0: đã nhập rồi thì không cần nhập lại. Góc dưới trái launcher phải hiện **vodlarp 1.2.1**.
 
 ## Lưu ý quan trọng
 - **Đừng bấm Update nếu launcher hiện thông báo có bản mới, và đừng cập nhật trong Settings → Launcher.** Bản cập nhật tự động sẽ ghi đè và làm mất các cải thiện này.
